@@ -32,8 +32,8 @@ public class Robot extends TimedRobot {
   WPI_VictorSPX m_backleftMotor = new WPI_VictorSPX(2);
   WPI_VictorSPX m_backrightMotor = new WPI_VictorSPX(4);
 
-  SparkMax intake = new SparkMax(5, MotorType.kBrushless);
-  SparkMaxConfig intakeConfig = new SparkMaxConfig();
+  // SparkMax intake = new SparkMax(5, MotorType.kBrushless);
+  // SparkMaxConfig intakeConfig = new SparkMaxConfig();
 
   SparkMax armMotor = new SparkMax(6, MotorType.kBrushless);
   SparkMaxConfig armConfig = new SparkMaxConfig();
@@ -60,10 +60,10 @@ public class Robot extends TimedRobot {
     m_backleftMotor.setInverted(false);
     m_backrightMotor.setInverted(true);
 
-    intakeConfig.inverted(false);
-    intakeConfig.idleMode(IdleMode.kBrake);
-    intakeConfig.smartCurrentLimit(0);
-    intake.configure(intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    // intakeConfig.inverted(false);
+    // intakeConfig.idleMode(IdleMode.kBrake);
+    // intakeConfig.smartCurrentLimit(0);
+    // intake.configure(intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     current_current_limit = 0;
 
     armConfig.inverted(false);
@@ -101,7 +101,7 @@ public class Robot extends TimedRobot {
   @Override
   public void teleopPeriodic() {
 
-    setDriveMoters(-m_driverController.getLeftY()*.4, -m_driverController.getRightX()*.4);
+    setDriveMoters(-m_driverController.getLeftY()*.9, -m_driverController.getRightX()*.4);
 
     if (m_driverController.getLeftTriggerAxis() > 0.1) {
       setArmMotor(-ARM_OUTPUT_POWER * m_driverController.getLeftTriggerAxis());
@@ -161,12 +161,12 @@ public class Robot extends TimedRobot {
   }
 
   public void setIntakeMotor(double percent, int amps) {
-    intake.set(percent);
+    // intake.set(percent);
     SmartDashboard.putNumber("intakeMotor", percent);
     if (amps != current_current_limit) {
       System.out.println("Changing Current Limit");
-      intakeConfig.smartCurrentLimit(amps);
-      intake.configure(intakeConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+      // intakeConfig.smartCurrentLimit(amps);
+      // intake.configure(intakeConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
       current_current_limit = amps;
     }
   }
